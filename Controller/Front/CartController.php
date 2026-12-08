@@ -389,7 +389,7 @@ class CartController extends BaseFrontOpenApiController
     protected function checkAvailableStock(ProductSaleElements $pse, $quantity)
     {
         if ($pse && $quantity) {
-            return $quantity > $pse->getQuantity() && ConfigQuery::checkAvailableStock() && !$pse->getProduct()->getVirtual() === 0;
+            return $quantity > $pse->getQuantity() && ConfigQuery::checkAvailableStock() && !$pse->getProduct()->getVirtual();
         }
 
         throw new \Exception(Translator::getInstance()->trans('A PSE is needed in the POST request to add an item to the cart.'));
